@@ -9,6 +9,7 @@ Built as part of the DigiPlus IT Campus Assessment.
 
 **Repository:** https://github.com/ananyakotian264/Night_Shift
 
+
 **Live Link:** https://night-shift-noc.onrender.com/
 
 ---
@@ -242,8 +243,8 @@ The pipeline was designed to support parallel processing. Performance is measure
 
 | Configuration | Rows processed | Processing time | Throughput |
 |---|---:|---:|---:|
-| 1 worker | [FILL IN] | [FILL IN] seconds | [FILL IN] rows/sec |
-| 4 workers | [FILL IN] | [FILL IN] seconds | [FILL IN] rows/sec |
+| 1 worker | 278,311	 | 4.797 seconds | 58,014 rows/sec |
+| 4 workers | 278,311  | 4.559 seconds | 61,043 rows/sec |
 
 **Benchmark methodology:**
 
