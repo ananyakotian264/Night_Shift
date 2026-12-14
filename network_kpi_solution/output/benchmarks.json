@@ -6,8 +6,8 @@
     "unique_cell_intervals": 272878,
     "workers": 1,
     "batch_size": 2000,
-    "elapsed_seconds": 4.797,
-    "rows_per_second": 58014.1
+    "elapsed_seconds": 9.14,
+    "rows_per_second": 30448.2
   },
   {
     "input_rows": 278311,
@@ -16,7 +16,7 @@
     "unique_cell_intervals": 272878,
     "workers": 4,
     "batch_size": 2000,
-    "elapsed_seconds": 4.559,
-    "rows_per_second": 61043.0
+    "elapsed_seconds": 8.469,
+    "rows_per_second": 32861.4
   }
 ]
