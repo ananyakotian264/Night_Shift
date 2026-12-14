@@ -1,3 +1,4 @@
+import os
 from flask import Flask, jsonify, send_from_directory
 from pathlib import Path
 import json
@@ -60,5 +61,12 @@ def traffic_series():
     return jsonify(result[["ts", "traffic_gb"]].to_dict(orient="records"))
 
 if __name__ == "__main__":
-    print("Night_Shift NOC: http://127.0.0.1:5000")
-    app.run(host="127.0.0.1", port=5000, debug=True)
+    port = int(os.environ.get("PORT", 5000))
+
+    print(f"Night_Shift NOC running on port {port}")
+
+    app.run(
+        host="0.0.0.0",
+        port=port,
+        debug=False
+    )

@@ -2,3 +2,4 @@ pandas>=2.0
 streamlit>=1.32
 plotly>=5.18
 Flask>=3.0,<4.0
+gunicorn
