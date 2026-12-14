@@ -1,0 +1,10 @@
+{
+  "input_rows": 278311,
+  "late_rows_rejected": 0,
+  "malformed_rows": 0,
+  "unique_cell_intervals": 272878,
+  "workers": 4,
+  "batch_size": 2000,
+  "elapsed_seconds": 4.646,
+  "rows_per_second": 59897.7
+}

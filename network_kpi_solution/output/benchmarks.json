@@ -1,0 +1,22 @@
+[
+  {
+    "input_rows": 278311,
+    "late_rows_rejected": 0,
+    "malformed_rows": 0,
+    "unique_cell_intervals": 272878,
+    "workers": 1,
+    "batch_size": 2000,
+    "elapsed_seconds": 4.797,
+    "rows_per_second": 58014.1
+  },
+  {
+    "input_rows": 278311,
+    "late_rows_rejected": 0,
+    "malformed_rows": 0,
+    "unique_cell_intervals": 272878,
+    "workers": 4,
+    "batch_size": 2000,
+    "elapsed_seconds": 4.559,
+    "rows_per_second": 61043.0
+  }
+]

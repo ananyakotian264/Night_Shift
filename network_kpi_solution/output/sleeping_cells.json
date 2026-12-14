@@ -1,0 +1,72 @@
+[
+  {
+    "cell_id": "MH1060-1",
+    "site_id": "MH1060",
+    "vendor": "BRAVO",
+    "start": "2026-12-08T03:55:00+00:00",
+    "end": "2026-12-08T07:00:00+00:00",
+    "intervals": 37,
+    "duration_min": 185,
+    "previous_day_traffic_gb": 7.422,
+    "availability_pct": 100.0,
+    "mean_prb_pct": 1.96,
+    "mean_rrc_conn": 0.0,
+    "evidence": "0 traffic with availability > 0; same time previous day >1 MB per interval"
+  },
+  {
+    "cell_id": "MH1208-1",
+    "site_id": "MH1208",
+    "vendor": "BRAVO",
+    "start": "2026-12-08T09:45:00+00:00",
+    "end": "2026-12-08T13:10:00+00:00",
+    "intervals": 41,
+    "duration_min": 205,
+    "previous_day_traffic_gb": 28.552,
+    "availability_pct": 98.8,
+    "mean_prb_pct": 1.92,
+    "mean_rrc_conn": 0.0,
+    "evidence": "0 traffic with availability > 0; same time previous day >1 MB per interval"
+  },
+  {
+    "cell_id": "MH4252-3",
+    "site_id": "MH4252",
+    "vendor": "ALPHA",
+    "start": "2026-12-08T04:45:00+00:00",
+    "end": "2026-12-08T08:10:00+00:00",
+    "intervals": 42,
+    "duration_min": 210,
+    "previous_day_traffic_gb": 32.199,
+    "availability_pct": 100.0,
+    "mean_prb_pct": 1.9,
+    "mean_rrc_conn": 0.0,
+    "evidence": "0 traffic with availability > 0; same time previous day >1 MB per interval"
+  },
+  {
+    "cell_id": "MH6191-3",
+    "site_id": "MH6191",
+    "vendor": "CHARLIE",
+    "start": "2026-12-08T06:20:00+00:00",
+    "end": "2026-12-08T10:00:00+00:00",
+    "intervals": 45,
+    "duration_min": 225,
+    "previous_day_traffic_gb": 12.145,
+    "availability_pct": 100.0,
+    "mean_prb_pct": 1.97,
+    "mean_rrc_conn": 0.0,
+    "evidence": "0 traffic with availability > 0; same time previous day >1 MB per interval"
+  },
+  {
+    "cell_id": "MH8955-3",
+    "site_id": "MH8955",
+    "vendor": "CHARLIE",
+    "start": "2026-12-08T11:00:00+00:00",
+    "end": "2026-12-08T15:05:00+00:00",
+    "intervals": 49,
+    "duration_min": 245,
+    "previous_day_traffic_gb": 23.095,
+    "availability_pct": 98.9,
+    "mean_prb_pct": 2.09,
+    "mean_rrc_conn": 0.0,
+    "evidence": "0 traffic with availability > 0; same time previous day >1 MB per interval"
+  }
+]
