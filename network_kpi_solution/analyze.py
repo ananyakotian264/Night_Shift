@@ -5,6 +5,7 @@ import pandas as pd
 ROOT=Path(__file__).resolve().parent; DATA=ROOT/'data'; OUT=ROOT/'output'
 
 def analyse(db_file=None):
+
     db_file=db_file or OUT/'network.db'; OUT.mkdir(exist_ok=True)
     con=sqlite3.connect(db_file)
     k=pd.read_sql_query('SELECT * FROM readings',con); con.close()
@@ -13,6 +14,7 @@ def analyse(db_file=None):
     k=k.merge(cells,on='cell_id',how='left',validate='many_to_one')
     k=k.sort_values(['cell_id','ts']).reset_index(drop=True)
     # Running counter: difference in event-time order. Negative delta means reset.
+    
     delta=k.groupby('cell_id').dl_bytes_total.diff()
     k['traffic_bytes']=delta.where(delta>=0,k.dl_bytes_total).fillna(0)
     # Vendor correction is data-led: ALPHA and BRAVO are percentage scale;

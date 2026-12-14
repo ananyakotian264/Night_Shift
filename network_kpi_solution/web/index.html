@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Night_Shift | Network Operations Centre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">N</div><div><b>NIGHT_SHIFT</b><small>NETWORK INTELLIGENCE</small></div></div>
+    <div class="side-label">WORKSPACE</div>
+    <button class="nav active" data-view="overview"><span>◫</span> Overview</button>
+    <button class="nav" data-view="incidents"><span>⌁</span> Incidents <i id="incident-badge">0</i></button>
+    <button class="nav" data-view="heatmap"><span>▦</span> Cell activity</button>
+    <button class="nav" data-view="sleepers"><span>◐</span> Sleeping cells <i id="sleep-badge">0</i></button>
+    <div class="sidebar-bottom"><div class="online-dot"></div><div><b>Analytics engine</b><small id="api-status">Connecting…</small></div></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar"><div><div class="eyebrow">DIGIPLUS IT · NETWORK OPERATIONS</div><h1 id="page-title">Network overview</h1><p>48-hour monitoring window · 5-minute KPI intervals</p></div>
+      <div class="top-actions"><span class="status-pill"><span class="pulse"></span> SYSTEM ONLINE</span><button class="refresh" id="refresh">↻ Refresh data</button></div>
+    </header>
+
+    <section class="view active" id="view-overview">
+      <div class="kpi-grid">
+        <article class="kpi-card cyan"><div class="kpi-top"><span>TOTAL TRAFFIC</span><span class="kpi-icon">↗</span></div><strong id="traffic-value">—</strong><small>GB · downlink volume</small></article>
+        <article class="kpi-card red"><div class="kpi-top"><span>UNPLANNED INCIDENTS</span><span class="kpi-icon">!</span></div><strong id="unplanned-value">—</strong><small>Require investigation</small></article>
+        <article class="kpi-card amber"><div class="kpi-top"><span>PLANNED INCIDENTS</span><span class="kpi-icon">◷</span></div><strong id="planned-value">—</strong><small>Inside maintenance windows</small></article>
+        <article class="kpi-card violet"><div class="kpi-top"><span>SLEEPING CELL SUSPECTS</span><span class="kpi-icon">◐</span></div><strong id="sleep-value">—</strong><small>Available with no traffic</small></article>
+      </div>
+      <div class="grid-two">
+        <section class="panel chart-panel"><div class="panel-head"><div><h2>Traffic throughput</h2><p>Network-wide traffic per 5-minute interval</p></div><span class="tag">48 HOURS</span></div><div class="chart-wrap"><canvas id="trafficChart"></canvas></div></section>
+        <section class="panel"><div class="panel-head"><div><h2>Network health</h2><p>Incident classification</p></div></div><div class="health-content"><div class="donut-wrap"><canvas id="incidentChart"></canvas><div class="donut-center"><b id="incident-total">0</b><small>INCIDENTS</small></div></div><div class="legend"><div><span class="legend-dot red-dot"></span>Unplanned <b id="legend-unplanned">—</b></div><div><span class="legend-dot amber-dot"></span>Planned <b id="legend-planned">—</b></div></div></div><div class="dictionary-note"><b>Data dictionary correction</b><p id="dictionary-text">Loading observed vendor scaling…</p></div></section>
+      </div>
+      <section class="panel"><div class="panel-head"><div><h2>Recent site incidents</h2><p>Latest detected site-level outages</p></div><button class="text-button" data-goto="incidents">View all →</button></div><div class="table-wrap"><table><thead><tr><th>SITE</th><th>START (UTC)</th><th>DURATION</th><th>CLASSIFICATION</th><th>AFFECTED CELLS</th></tr></thead><tbody id="recent-incidents"></tbody></table></div></section>
+    </section>
+
+    <section class="view" id="view-incidents"><section class="panel"><div class="panel-head"><div><h2>Site incident register</h2><p>Overlapping cell outages merged at site level</p></div><select id="incident-filter"><option value="all">All incidents</option><option value="Unplanned">Unplanned</option><option value="Planned">Planned</option></select></div><div class="table-wrap"><table><thead><tr><th>SITE</th><th>START (UTC)</th><th>END (UTC)</th><th>DURATION</th><th>TYPE</th><th>CELLS</th></tr></thead><tbody id="all-incidents"></tbody></table></div></section></section>
+
+    <section class="view" id="view-heatmap"><section class="panel"><div class="panel-head"><div><h2>480-cell activity map</h2><p>Each row is a cell; each column is a five-minute interval. Brighter means more traffic.</p></div><input id="cell-search" placeholder="Search cell ID…"></div><div class="heat-legend"><span>LOW ACTIVITY</span><div class="gradient"></div><span>HIGH ACTIVITY</span></div><div class="heatmap-scroll"><canvas id="heatmapCanvas"></canvas></div><div class="heat-foot" id="heat-info">Loading cell activity…</div></section></section>
+
+    <section class="view" id="view-sleepers"><section class="panel"><div class="panel-head"><div><h2>Sleeping-cell investigation</h2><p>Available cells showing zero traffic during normally active periods</p></div><span class="tag warning">INVESTIGATE</span></div><div class="suspect-grid" id="suspect-grid"></div></section></section>
+    <footer>Night_Shift Network Intelligence <span>·</span> Data-driven monitoring · Built with Python + HTML/CSS/JS</footer>
+  </main>
+</div>
+<script src="/app.js"></script>
+</body></html>
