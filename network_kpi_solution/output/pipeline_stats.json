@@ -5,6 +5,6 @@
   "unique_cell_intervals": 272878,
   "workers": 4,
   "batch_size": 2000,
-  "elapsed_seconds": 4.646,
-  "rows_per_second": 59897.7
+  "elapsed_seconds": 14.402,
+  "rows_per_second": 19324.4
 }

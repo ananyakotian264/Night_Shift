@@ -1,18 +1,18 @@
 {
-  "raw_rows": 278311,
-  "unique_cell_intervals": 272878,
+  "raw_rows": 278417,
+  "unique_cell_intervals": 272953,
   "cells": 480,
   "intervals": 576,
-  "duplicate_rows_removed": 5433,
-  "total_traffic_gb": 75973.912,
+  "duplicate_rows_removed": 5464,
+  "total_traffic_gb": 75976.892,
   "daily_traffic_gb": {
     "2026-12-07": 44224.813,
-    "2026-12-08": 31749.099
+    "2026-12-08": 31752.079
   },
-  "cell_incident_runs": 49,
-  "site_incidents": 24,
+  "cell_incident_runs": 47,
+  "site_incidents": 20,
   "planned_site_incidents": 7,
-  "unplanned_site_incidents": 17,
+  "unplanned_site_incidents": 13,
   "sleeping_cell_suspects": 5,
   "dictionary_correction": "Observed values show ALPHA and BRAVO PRB are percentages (0\u2013100), while CHARLIE is a ratio (0\u20131). The dictionary has BRAVO and CHARLIE reversed."
 }

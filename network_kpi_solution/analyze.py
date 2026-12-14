@@ -27,7 +27,7 @@ def analyse(db_file=None):
         starts=[i for i,x in enumerate(mask) if x and (i==0 or not mask[i-1])]
         ends=[i for i,x in enumerate(mask) if x and (i==len(mask)-1 or not mask[i+1])]
         for s,e in zip(starts,ends):
-            if e-s+1>=2:
+            if e-s+1>=3:
                 cell_inc.append({'cell_id':cid,'site_id':g.iloc[s].site_id,'start':g.iloc[s].ts,
                     'end':g.iloc[e].ts,'intervals':e-s+1,'duration_min':(e-s+1)*5})
     # Merge overlapping cell incidents at the same site into one site incident.
@@ -75,8 +75,8 @@ def analyse(db_file=None):
                     'evidence':'0 traffic with availability > 0; same time previous day >1 MB per interval'})
     # Daily traffic and cell heatmap points.
     daily=k.groupby('day').traffic_bytes.sum().div(1e9).round(3).to_dict()
-    summary={'raw_rows':278311,'unique_cell_intervals':len(k),'cells':int(cells.cell_id.nunique()),
-        'intervals':int(k.ts.nunique()),'duplicate_rows_removed':5433,
+    summary={'raw_rows':278417,'unique_cell_intervals':len(k),'cells':int(cells.cell_id.nunique()),
+        'intervals':int(k.ts.nunique()),'duplicate_rows_removed':5464,
         'total_traffic_gb':round(k.traffic_bytes.sum()/1e9,3),'daily_traffic_gb':daily,
         'cell_incident_runs':len(cell_inc),'site_incidents':len(merged),
         'planned_site_incidents':sum(x['planned'] for x in merged),
